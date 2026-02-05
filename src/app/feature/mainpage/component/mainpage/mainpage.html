@@ -1,0 +1,173 @@
+<div class="flex justify-center mt-5 ">
+   <!-- Search Bar -->
+        <div class="flex-1 max-w-md mx-4">
+
+          <div class="relative">
+            <input 
+              type="text" 
+              [formControl]="searchControl"
+              placeholder="Search for a city..." 
+              class="w-full bg-white/10 backdrop-blur-sm text-white placeholder-white/50 rounded-full py-2.5 pl-12 pr-4 border border-white/20 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 transition-all"
+            />
+            <svg class="w-5 h-5 text-white/60 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" stroke-width="2"/>
+              <path d="m21 21-4.35-4.35" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <!-- <button class="bg-rose-300" (click)="gitweather()">search</button> -->
+        </div>
+</div>
+  <!-- Main Content -->
+  <div class="flex items-center justify-center p-8 ">
+    
+    <div class="flex flex-col lg:flex-row gap-6 w-full max-w-6xl">
+    
+    <!-- Main Weather Card -->
+    <div class="relative bg-white/10 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/20 flex-1">
+      <!-- Date -->
+      <div class="text-white/70 text-sm mb-6">{{weatherres?.current?.last_updated | date:'medium'}}</div>
+      
+      <!-- Location and Time -->
+      <div class="flex justify-between items-start mb-8">
+        <div>
+          <!-- <h1 class="text-4xl font-bold text-white mb-1">London</h1> -->
+          <h1 class="text-4xl font-bold text-white mb-1">{{weatherres?.location?.name}}</h1>
+
+          <p class="text-white/60 text-sm">{{weatherres?.location?.country}}</p>
+          <p class="text-white/60 text-sm">{{weatherres?.location?.region}}</p>
+        </div>
+        <div class="flex items-center gap-2 text-white/70">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+            <path d="M12 6v6l4 2" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="text-sm">{{weatherres?.current?.last_updated | date:'shortTime'}}</span>
+        </div>
+      </div>
+      
+      <!-- Temperature and Condition -->
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <div class="text-8xl font-bold text-white mb-2">{{weatherres?.current?.temp_c}} °</div>
+          <p class="text-white/60">{{weatherres?.current?.temp_f}}°</p>
+          <p class="text-2xl text-white/90 mb-1">{{weatherres?.current?.condition?.text}}</p>
+        </div>
+        <div class="text-white/80">
+            <img [src]="weatherres?.current?.condition?.icon" class="w-[150px]" alt="">
+        </div>
+      </div>
+      
+      <!-- Weather Details Grid -->
+      <div class="grid grid-cols-3 gap-4">
+        <!-- Wind -->
+        <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+          <svg class="w-8 h-8 text-white/80 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" 
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="text-white/60 text-xs mb-1">Wind</p>
+          <p class="text-white text-lg font-semibold">{{weatherres?.current?.wind_degree}} Km/h</p>
+        </div>
+        
+        <!-- Humidity -->
+        <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+          <svg class="w-8 h-8 text-white/80 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" 
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="text-white/60 text-xs mb-1">Humidity</p>
+          <p class="text-white text-lg font-semibold">{{weatherres?.current?.humidity}}%</p>
+        </div>
+        
+        <!-- Pressure -->
+        <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+          <svg class="w-8 h-8 text-white/80 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2v20M2 12h20" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="8" stroke-width="2"/>
+          </svg>
+          <p class="text-white/60 text-xs mb-1">Pressure</p>
+          <p class="text-white text-lg font-semibold">{{weatherres?.current?.pressure_mb}}</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Today's Forecast Card -->
+    <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/20 lg:w-96">
+      <h2 class="text-xl font-bold text-white mb-6 tracking-wide">Tow Days FORECAST</h2>
+      
+       <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-white text-xl font-bold mb-1">{{weatherres?.forecast?.forecastday?.[1]?.date}}</h3>
+              <p class="text-white/60 text-sm">{{weatherres?.forecast?.forecastday?.[1]?.day?.condition?.text}}</p>
+            </div>
+            <img [src]="weatherres?.forecast?.forecastday?.[1]?.day?.condition?.icon" alt="">
+          </div>
+          
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-white/70 text-sm">High</span>
+              <span class="text-white text-2xl font-bold">{{weatherres?.forecast?.forecastday?.[1]?.day?.maxtemp_c}}°</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-white/70 text-sm">Low</span>
+              <span class="text-white text-2xl font-bold">{{weatherres?.forecast?.forecastday?.[1]?.day?.mintemp_c}}°</span>
+            </div>
+          </div>
+          
+          <div class="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 text-sm">
+            <div>
+              <p class="text-white/60 mb-1">Wind</p>
+              <p class="text-white font-semibold">{{weatherres?.forecast?.forecastday?.[1]?.hour?.[0]?.cloud}} km/h</p>
+            </div>
+            <div>
+              <p class="text-white/60 mb-1">Humidity</p>
+              <p class="text-white font-semibold">{{weatherres?.forecast?.forecastday?.[1]?.hour?.[0]?.humidity}}%</p>
+            </div>
+            <div>
+              <p class="text-white/60 mb-1">Rain</p>
+              <p class="text-white font-semibold">{{weatherres?.forecast?.forecastday?.[1]?.hour?.[0]?.chance_of_rain}}%</p>
+            </div>
+          </div>
+        </div>
+
+       <div class="bg-white/5 backdrop-blur-sm rounded-2xl mt-4 p-6 border border-white/10">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-white text-xl font-bold mb-1">{{weatherres?.forecast?.forecastday?.[2]?.date}}</h3>
+              <p class="text-white/60 text-sm">{{weatherres?.forecast?.forecastday?.[2]?.day?.condition?.text}}</p>
+            </div>
+                        <img [src]="weatherres?.forecast?.forecastday?.[2]?.day?.condition?.icon" alt="">
+
+          </div>
+          
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="text-white/70 text-sm">High</span>
+              <span class="text-white text-2xl font-bold">{{weatherres?.forecast?.forecastday?.[2]?.day?.maxtemp_c}}°</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-white/70 text-sm">Low</span>
+              <span class="text-white text-2xl font-bold">{{weatherres?.forecast?.forecastday?.[2]?.day?.mintemp_c}}°</span>
+            </div>
+          </div>
+          
+          <div class="pt-4 border-t border-white/10 grid grid-cols-3 gap-4 text-sm">
+            <div>
+              <p class="text-white/60 mb-1">Wind</p>
+              <p class="text-white font-semibold">{{weatherres?.forecast?.forecastday?.[2]?.hour?.[0]?.cloud}} km/h</p>
+            </div>
+            <div>
+              <p class="text-white/60 mb-2">Humidity</p>
+              <p class="text-white font-semibold">{{weatherres?.forecast?.forecastday?.[2]?.hour?.[0]?.humidity}}%</p>
+            </div>
+            <div>
+              <p class="text-white/60 mb-1">Rain</p>
+              <p class="text-white font-semibold">{{weatherres?.forecast?.forecastday?.[2]?.hour?.[0]?.chance_of_rain}}%</p>
+            </div>
+          </div>
+        </div>
+
+       
+    </div>
+  </div>
